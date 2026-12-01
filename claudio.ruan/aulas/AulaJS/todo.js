@@ -2,7 +2,9 @@ const input = document.querySelector("#input-tarefa");
 const btn = document.querySelector("#btn-adicionar");
 const lista = document.querySelector("#lista-tarefas");
 
-let listaTarefas = [];
+const CHAVE = "todo-aula15";
+
+let listaTarefas = JSON.parse(localStorage.getItem(CHAVE)) || [];
 
 function adicionar() {
   const texto = input.value;
@@ -11,6 +13,9 @@ function adicionar() {
   const tarefaObj = { id: Date.now(), texto, concluido: false };
   listaTarefas.push(tarefaObj);
   renderizar(tarefaObj);
+
+  input.value = "";
+  input.focus();
 }
 
 function renderizar(tarefa) {
@@ -26,3 +31,24 @@ function renderizar(tarefa) {
 }
 
 btn.addEventListener("click", adicionar);
+
+lista.addEventListener("click", (e) => {
+  const btnClicado = e.target.closest("button");
+  if (!btnClicado) return;
+  const li = btnClicado.closest(".todo-item");
+  const id = Number(li.dataset.id);
+
+  if (btnClicado.dataset.acao === "concluir") {
+    const tarefaSelecionada = listaTarefas.find((tarefa) => tarefa.id === id);
+    tarefaSelecionada.concluido = !tarefaSelecionada.concluido;
+    li.classList.toggle("concluida", tarefaSelecionada.concluido);
+  }
+
+  if (btnClicado.dataset.acao === "excluir") {
+    listaTarefas = listaTarefas.filter((t) => t.id !== id);
+    li.remove();
+  }
+});
+
+listaTarefas.forEach(renderizar);
+
