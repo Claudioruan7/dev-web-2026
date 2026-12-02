@@ -3,7 +3,7 @@
 Projeto final desenvolvido para apresentar minha trajetória, habilidades técnicas e projetos acadêmicos e pessoais.
 
 ## 🔗 Link do Projeto Publicado (GitHub Pages)
-👉 [Acesse o Portfólio Online](https://claudioruan7.github.io/SEU-REPOSITORIO/)
+👉 [Acesse o Portfólio Online](https://claudioruan7.github.io/Projeto-final/)
 
 ## 🛠️ Tecnologias Utilizadas
 - **HTML5** (Estruturação semântica)
